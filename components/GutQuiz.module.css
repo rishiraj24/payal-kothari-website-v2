@@ -1,0 +1,64 @@
+@keyframes qFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes qRise { from { opacity: 0; transform: translateY(18px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+.back {
+  position: fixed; inset: 0; background: rgba(20,24,36,0.55); backdrop-filter: blur(6px);
+  display: flex; align-items: center; justify-content: center; padding: 24px;
+  pointer-events: auto; animation: qFade 0.25s ease both; z-index: 200;
+}
+.panel {
+  position: relative; width: min(880px, 100%); max-height: min(92vh, 860px); overflow-y: auto;
+  background: #faf9f6; color: #201e1d; border-radius: 28px;
+  box-shadow: 0 40px 90px rgba(10,14,26,0.4); animation: qRise 0.42s cubic-bezier(0.2,0.8,0.2,1) both;
+}
+.x {
+  position: absolute; top: 18px; right: 18px; z-index: 5; width: 40px; height: 40px; border-radius: 50%;
+  border: 1px solid rgba(32,30,29,0.14); background: rgba(255,255,255,0.9); color: #201e1d;
+  display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0;
+  transition: background 0.22s ease, color 0.22s ease, transform 0.22s ease;
+}
+.x:hover { background: #2554c7; color: #ffffff; border-color: #2554c7; transform: rotate(90deg); }
+.pad { padding: clamp(30px, 4.6vw, 56px); }
+.eyebrow { font-family: var(--font-heading); font-weight: 600; font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase; color: #2554c7; margin: 0; }
+.h { font-family: var(--font-heading); font-weight: 600; letter-spacing: -0.028em; line-height: 1.08; margin: 0; }
+.progress { height: 3px; background: rgba(37,84,199,0.14); border-radius: 999px; overflow: hidden; }
+.progress > div { height: 100%; background: #2554c7; border-radius: 999px; transition: width 0.45s cubic-bezier(0.4,0,0.2,1); }
+.opt {
+  display: flex; align-items: flex-start; gap: 16px; width: 100%; text-align: left; font: inherit; font-size: 16px;
+  line-height: 1.5; color: #201e1d; background: #ffffff; border: 1px solid rgba(32,30,29,0.12); border-radius: 16px;
+  padding: 18px 20px; cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s cubic-bezier(0.4,0,0.2,1), box-shadow 0.2s ease;
+}
+.opt:hover { transform: translateX(4px); border-color: #2554c7; box-shadow: 0 6px 18px rgba(37,84,199,0.1); }
+.mark {
+  flex: none; width: 22px; height: 22px; margin-top: 1px; border-radius: 50%; border: 1.5px solid rgba(32,30,29,0.26);
+  display: flex; align-items: center; justify-content: center; transition: background 0.18s ease, border-color 0.18s ease;
+}
+.sq .mark { border-radius: 7px; }
+.on { background: #eaf0fd; border-color: #2554c7; }
+.on .mark { background: #2554c7; border-color: #2554c7; }
+.mark svg { opacity: 0; transition: opacity 0.18s ease; }
+.on .mark svg { opacity: 1; }
+.btn {
+  border: none; font: inherit; font-family: var(--font-heading); font-weight: 600; font-size: 14.5px;
+  border-radius: 999px; padding: 15px 32px; cursor: pointer; text-decoration: none; display: inline-flex;
+  align-items: center; gap: 10px; transition: background 0.24s ease, transform 0.24s cubic-bezier(0.4,0,0.2,1), box-shadow 0.24s ease, opacity 0.24s ease;
+}
+.btnPrimary { background: #2554c7; color: #ffffff; box-shadow: 0 8px 20px rgba(37,84,199,0.24); }
+.btnPrimary:hover { background: #1d3f99; transform: translateY(-2px); }
+.btnPrimary:disabled { opacity: 0.34; cursor: not-allowed; box-shadow: none; transform: none; }
+.ghost {
+  background: none; border: none; font: inherit; font-size: 13.5px; color: rgba(32,30,29,0.6); cursor: pointer;
+  padding: 0; text-decoration: underline; text-underline-offset: 3px; transition: color 0.2s ease;
+}
+.ghost:hover { color: #2554c7; }
+.inp {
+  width: 100%; box-sizing: border-box; font-family: var(--font-body); font-size: 16px; color: #201e1d;
+  background: #ffffff; border: 1px solid rgba(32,30,29,0.14); border-radius: 12px; padding: 15px 18px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.inp:focus { outline: none; border-color: #2554c7; box-shadow: 0 0 0 3px rgba(37,84,199,0.14); }
+.lab { font-family: var(--font-heading); font-weight: 600; font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.55; }
+.fine { font-size: 12.5px; line-height: 1.6; opacity: 0.6; margin: 0; }
+.nameRow { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 620px) { .nameRow { grid-template-columns: 1fr !important; } }
